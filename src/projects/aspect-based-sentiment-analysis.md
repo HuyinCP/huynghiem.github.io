@@ -4,9 +4,9 @@ description: An introduction to fine-grained sentiment analysis for identifying 
 lead: An introduction to fine-grained sentiment analysis for identifying aspect terms and predicting sentiment polarity.
 date: 2026
 difficulty: 3
-output: blog/aspect-based-sentiment-analysis.html
-back_url: ../projects.html
-back_label: Projects
+thumbnail: assets/images/ABSA/avt.png
+thumbnail_alt: Aspect-Based Sentiment Analysis project overview
+order: 60
 ---
 
 <figure class="article-figure">

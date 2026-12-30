@@ -4,9 +4,10 @@ description: Building a Recurrent Neural Network from scratch with NumPy.
 lead: In this project, I will build an RNN using only NumPy and use the model to generate text.
 date: 16 OCTOBER 2026
 difficulty: 3
-output: blog/rnn-from-scratch.html
-back_url: ../projects.html
-back_label: Projects
+summary: In this project, I build a RNN using only NumPy and some math, and it will be used to generate text.
+thumbnail: assets/images/rnn/4.png
+thumbnail_alt: Recurrent Neural Network architecture across time steps
+order: 80
 ---
 
 In this project, we’re going to build a simple recurrent neural network from scratch, using NumPy.

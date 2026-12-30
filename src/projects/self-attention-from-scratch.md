@@ -4,9 +4,10 @@ description: A step-by-step PyTorch implementation of scaled dot-product self-at
 lead: In this project, I build a basic self-attention mechanism to calculate how each token attends to the other tokens in a sentence.
 date: Spring 2025
 difficulty: 3
-output: blog/self-attention-from-scratch.html
-back_url: ../projects.html
-back_label: Projects
+summary: In this project, I build the basic self-attention mechanism used in large language models to calculate attention weights for an input sentence.
+thumbnail: assets/images/self_attention_machanism/avt.png
+thumbnail_alt: Scaled dot-product attention diagram with query, key, and value operations
+order: 20
 ---
 
 <p>In this project, we’re going to implement the Self-Attention mechanism used in the Transformer architecture.</p>

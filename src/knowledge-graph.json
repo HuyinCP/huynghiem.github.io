@@ -1,0 +1,170 @@
+{
+  "nodes": [
+    {
+      "id": "neural-networks",
+      "type": "topic",
+      "label": "Neural Networks",
+      "x": 500,
+      "y": 120
+    },
+    {
+      "id": "computer-vision",
+      "type": "topic",
+      "label": "Computer Vision",
+      "x": 280,
+      "y": 240
+    },
+    {
+      "id": "sequence-models",
+      "type": "topic",
+      "label": "Sequence Models",
+      "x": 500,
+      "y": 260
+    },
+    {
+      "id": "attention",
+      "type": "topic",
+      "label": "Attention",
+      "x": 720,
+      "y": 240
+    },
+    {
+      "id": "memory",
+      "type": "topic",
+      "label": "Long-Term Memory",
+      "x": 420,
+      "y": 370
+    },
+    {
+      "id": "shallow-nn",
+      "type": "project",
+      "label": "Neural Network from Scratch",
+      "x": 230,
+      "y": 420,
+      "project": "shallow-nn-from-scratch",
+      "directory": {
+        "order": 1,
+        "title": "Neural Network from Scratch",
+        "subtitle": "Neural Networks · Computer Vision"
+      }
+    },
+    {
+      "id": "rnn",
+      "type": "project",
+      "label": "Recurrent Neural Network",
+      "x": 370,
+      "y": 495,
+      "project": "rnn-from-scratch",
+      "directory": {
+        "order": 2,
+        "title": "Recurrent Neural Network from Scratch",
+        "subtitle": "Neural Networks · Sequence Models"
+      }
+    },
+    {
+      "id": "lstm",
+      "type": "project",
+      "label": "LSTM from Scratch",
+      "x": 530,
+      "y": 505,
+      "project": "lstm-from-scratch",
+      "directory": {
+        "order": 4,
+        "title": "Long Short-Term Memory from Scratch",
+        "subtitle": "Sequence Models · Recurrent Networks"
+      }
+    },
+    {
+      "id": "self-attention",
+      "type": "project",
+      "label": "Self-Attention Mechanism",
+      "x": 750,
+      "y": 400,
+      "project": "self-attention-from-scratch",
+      "directory": {
+        "order": 3,
+        "title": "Self-Attention Mechanism from Scratch",
+        "subtitle": "Sequence Models · Attention"
+      }
+    },
+    {
+      "id": "vit",
+      "type": "project",
+      "label": "Vision Transformer",
+      "x": 680,
+      "y": 510,
+      "project": "vision-transformer-from-scratch",
+      "directory": {
+        "order": 5,
+        "title": "Vision Transformer from Scratch",
+        "subtitle": "Computer Vision · Attention"
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "neural-networks",
+      "target": "computer-vision"
+    },
+    {
+      "source": "neural-networks",
+      "target": "sequence-models"
+    },
+    {
+      "source": "neural-networks",
+      "target": "attention"
+    },
+    {
+      "source": "neural-networks",
+      "target": "shallow-nn"
+    },
+    {
+      "source": "neural-networks",
+      "target": "rnn"
+    },
+    {
+      "source": "neural-networks",
+      "target": "self-attention"
+    },
+    {
+      "source": "computer-vision",
+      "target": "shallow-nn"
+    },
+    {
+      "source": "sequence-models",
+      "target": "rnn"
+    },
+    {
+      "source": "sequence-models",
+      "target": "self-attention"
+    },
+    {
+      "source": "attention",
+      "target": "self-attention"
+    },
+    {
+      "source": "attention",
+      "target": "vit"
+    },
+    {
+      "source": "computer-vision",
+      "target": "vit"
+    },
+    {
+      "source": "sequence-models",
+      "target": "memory"
+    },
+    {
+      "source": "memory",
+      "target": "rnn"
+    },
+    {
+      "source": "memory",
+      "target": "lstm"
+    },
+    {
+      "source": "sequence-models",
+      "target": "lstm"
+    }
+  ]
+}
