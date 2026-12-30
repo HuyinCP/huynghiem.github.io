@@ -55,8 +55,8 @@
           <li><a href="#lstm-overview">LSTM Overview</a></li>
           <li><a href="#forward-propagation">Forward Propagation</a></li>
           <li><a href="#backward-propagation">Backward Propagation</a></li>
-          <li><a href="#gradients">How LSTMs Solve Vanishing and Exploding Gradients</a></li>
-          <li><a href="#implementation">Code Implementation and Results</a></li>
+          <li><a href="#gradients">How LSTMs Solve Vanishing/Exploding Gradients</a></li>
+          <li><a href="#implementation">Code Implementation</a></li>
           <li><a href="#references">References</a></li>
         </ol>
       </nav>
@@ -662,10 +662,152 @@
 
       <p>Phew. That was a lot! The working was done in my head, reading off latex code, so there may be some small mistakes or typos in there :P</p>
 
-      <h3 id="gradients">2.2 How LSTMs Solve Vanishing and Exploding Gradients</h3>
+      <h3 id="gradients">2.2 How LSTMs Solve Vanishing/Exploding Gradients</h3>
 
-      <h2 id="implementation">3. Code Implementation and Results</h2>
+      <p>It is commonly said that LSTMs are an improvement over RNNs in big part due to their ability to avoid the Vanishing/Exploding gradient problem.</p>
+      <p>We put a lot of effort to understand the effect of the sigmoid and tanh activation functions within the LSTM cell, and it will come in handy for understanding how LSTMs avoid the gradient problem.</p>
+      <ol>
+        <li>The cell state $C_t$ allows information to flow largely unchanged across many time steps</li>
+        <li>This is because the cell state updates via element-wise additions rather than repeated multiplications (as in standard RNNs), gradients do not change exponentially.</li>
+        <li>The sigmoid and tanh functions in gating keep values bounded</li>
+      </ol>
+      <p>Additionally, if gradients do grow too large, LSTMs often use gradient clipping!</p>
+      <h2 id="implementation">3. Code Implementation</h2>
 
+      <p>Finally, to the fun part. Due to the tedious steps shown above for the forward and backwards passes, we’ll implement the LSTM model with Pytorch instead.</p>
+      <pre><code class="language-python"><span class="tok-keyword">import</span> torch
+<span class="tok-keyword">import</span> torch.nn <span class="tok-keyword">as</span> nn
+<span class="tok-keyword">import</span> torch.optim <span class="tok-keyword">as</span> optim
+<span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+<span class="tok-comment"># Data I/O</span>
+data <span class="tok-operator">=</span> <span class="tok-call">open</span>(<span class="tok-string">&#039;bieber_dataset_cleaned.txt&#039;</span>, <span class="tok-string">&#039;r&#039;</span>).<span class="tok-call">read</span>()
+chars <span class="tok-operator">=</span> <span class="tok-builtin">list</span>(<span class="tok-builtin">set</span>(data))
+char_to_ix <span class="tok-operator">=</span> {ch: i <span class="tok-keyword">for</span> i, ch <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span>(chars)}
+ix_to_char <span class="tok-operator">=</span> {i: ch <span class="tok-keyword">for</span> i, ch <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span>(chars)}
+
+vocab_size <span class="tok-operator">=</span> <span class="tok-builtin">len</span>(chars)
+hidden_size <span class="tok-operator">=</span> <span class="tok-number">512</span>  <span class="tok-comment"># Hidden state size</span>
+num_layers <span class="tok-operator">=</span> <span class="tok-number">3</span>  <span class="tok-comment"># Two-layer LSTM</span>
+seq_length <span class="tok-operator">=</span> <span class="tok-number">25</span>  <span class="tok-comment"># Sequence length</span>
+learning_rate <span class="tok-operator">=</span> <span class="tok-number">2e-3</span>  <span class="tok-comment"># Learning rate</span>
+batch_size <span class="tok-operator">=</span> <span class="tok-number">64</span>  <span class="tok-comment"># Batch size</span>
+
+device <span class="tok-operator">=</span> torch.<span class="tok-call">device</span>(<span class="tok-string">&quot;cuda&quot;</span> <span class="tok-keyword">if</span> torch.cuda.<span class="tok-call">is_available</span>() <span class="tok-keyword">else</span> <span class="tok-string">&quot;cpu&quot;</span>)
+
+<span class="tok-comment"># Define LSTM model</span>
+<span class="tok-keyword">class</span> <span class="tok-class">CharLSTM</span>(nn.<span class="tok-class">Module</span>):
+    <span class="tok-keyword">def</span> <span class="tok-function">__init__</span>(<span class="tok-self">self</span>, vocab_size, hidden_size, num_layers):
+        <span class="tok-builtin">super</span>(<span class="tok-class">CharLSTM</span>, <span class="tok-self">self</span>).<span class="tok-call">__init__</span>()
+        <span class="tok-self">self</span>.hidden_size <span class="tok-operator">=</span> hidden_size
+        <span class="tok-self">self</span>.num_layers <span class="tok-operator">=</span> num_layers
+        
+        <span class="tok-self">self</span>.embed <span class="tok-operator">=</span> nn.<span class="tok-class">Embedding</span>(vocab_size, hidden_size)
+        <span class="tok-self">self</span>.lstm <span class="tok-operator">=</span> nn.<span class="tok-call">LSTM</span>(hidden_size, hidden_size, num_layers, batch_first<span class="tok-operator">=</span><span class="tok-constant">True</span>)
+        <span class="tok-self">self</span>.fc <span class="tok-operator">=</span> nn.<span class="tok-class">Linear</span>(hidden_size, vocab_size)
+    
+    <span class="tok-keyword">def</span> <span class="tok-function">forward</span>(<span class="tok-self">self</span>, x, hidden):
+        x <span class="tok-operator">=</span> <span class="tok-self">self</span>.<span class="tok-call">embed</span>(x)  <span class="tok-comment"># Convert to embeddings</span>
+        out, hidden <span class="tok-operator">=</span> <span class="tok-self">self</span>.<span class="tok-call">lstm</span>(x, hidden)
+        out <span class="tok-operator">=</span> <span class="tok-self">self</span>.<span class="tok-call">fc</span>(out.<span class="tok-call">reshape</span>(out.<span class="tok-call">size</span>(<span class="tok-number">0</span>) <span class="tok-operator">*</span> out.<span class="tok-call">size</span>(<span class="tok-number">1</span>), out.<span class="tok-call">size</span>(<span class="tok-number">2</span>)))
+        <span class="tok-keyword">return</span> out, hidden
+    
+    <span class="tok-keyword">def</span> <span class="tok-function">init_hidden</span>(<span class="tok-self">self</span>, batch_size):
+        <span class="tok-keyword">return</span> (torch.<span class="tok-call">zeros</span>(<span class="tok-self">self</span>.num_layers, batch_size, <span class="tok-self">self</span>.hidden_size).<span class="tok-call">to</span>(device),
+                torch.<span class="tok-call">zeros</span>(<span class="tok-self">self</span>.num_layers, batch_size, <span class="tok-self">self</span>.hidden_size).<span class="tok-call">to</span>(device))
+
+<span class="tok-comment"># Initialize model, loss, and optimizer</span>
+model <span class="tok-operator">=</span> <span class="tok-class">CharLSTM</span>(vocab_size, hidden_size, num_layers).<span class="tok-call">to</span>(device)
+criterion <span class="tok-operator">=</span> nn.<span class="tok-class">CrossEntropyLoss</span>()
+optimizer <span class="tok-operator">=</span> optim.<span class="tok-class">Adam</span>(model.<span class="tok-call">parameters</span>(), lr<span class="tok-operator">=</span>learning_rate)
+
+<span class="tok-comment"># Training loop</span>
+num_epochs <span class="tok-operator">=</span> <span class="tok-number">5000</span>  <span class="tok-comment"># Number of iterations</span>
+hprev <span class="tok-operator">=</span> model.<span class="tok-call">init_hidden</span>(batch_size)
+
+<span class="tok-keyword">for</span> epoch <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(num_epochs):
+    <span class="tok-keyword">if</span> (epoch <span class="tok-operator">*</span> seq_length <span class="tok-operator">+</span> seq_length <span class="tok-operator">&gt;=</span> <span class="tok-builtin">len</span>(data)):
+        hprev <span class="tok-operator">=</span> model.<span class="tok-call">init_hidden</span>(batch_size)  <span class="tok-comment"># Reset hidden state</span>
+        start <span class="tok-operator">=</span> <span class="tok-number">0</span>
+    <span class="tok-keyword">else</span>:
+        start <span class="tok-operator">=</span> epoch <span class="tok-operator">*</span> seq_length
+    
+    inputs <span class="tok-operator">=</span> []
+    targets <span class="tok-operator">=</span> []
+
+    <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(batch_size):
+        start_idx <span class="tok-operator">=</span> (epoch <span class="tok-operator">*</span> seq_length <span class="tok-operator">+</span> i <span class="tok-operator">*</span> seq_length) <span class="tok-operator">%</span> (<span class="tok-builtin">len</span>(data) <span class="tok-operator">-</span> seq_length)
+        input_seq <span class="tok-operator">=</span> [char_to_ix[ch] <span class="tok-keyword">for</span> ch <span class="tok-keyword">in</span> data[start_idx:start_idx<span class="tok-operator">+</span>seq_length]]
+        target_seq <span class="tok-operator">=</span> [char_to_ix[ch] <span class="tok-keyword">for</span> ch <span class="tok-keyword">in</span> data[start_idx<span class="tok-operator">+</span><span class="tok-number">1</span>:start_idx<span class="tok-operator">+</span>seq_length<span class="tok-operator">+</span><span class="tok-number">1</span>]]
+        
+        inputs.<span class="tok-call">append</span>(input_seq)
+        targets.<span class="tok-call">append</span>(target_seq)
+
+    inputs <span class="tok-operator">=</span> torch.<span class="tok-call">tensor</span>(inputs, dtype<span class="tok-operator">=</span>torch.long).<span class="tok-call">to</span>(device)  <span class="tok-comment"># Shape: (batch_size, seq_length)</span>
+    targets <span class="tok-operator">=</span> torch.<span class="tok-call">tensor</span>(targets, dtype<span class="tok-operator">=</span>torch.long).<span class="tok-call">to</span>(device)  <span class="tok-comment"># Shape: (batch_size, seq_length)</span>
+
+    
+    model.<span class="tok-call">zero_grad</span>()
+    hprev <span class="tok-operator">=</span> <span class="tok-builtin">tuple</span>([h.<span class="tok-call">detach</span>() <span class="tok-keyword">for</span> h <span class="tok-keyword">in</span> hprev])
+    outputs, hprev <span class="tok-operator">=</span> <span class="tok-call">model</span>(inputs, hprev)
+    loss <span class="tok-operator">=</span> <span class="tok-call">criterion</span>(outputs, targets.<span class="tok-call">view</span>(<span class="tok-operator">-</span><span class="tok-number">1</span>))
+    loss.<span class="tok-call">backward</span>()
+    optimizer.<span class="tok-call">step</span>()
+    
+    <span class="tok-keyword">if</span> epoch <span class="tok-operator">%</span> <span class="tok-number">100</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>:
+        <span class="tok-builtin">print</span>(<span class="tok-string">f&#039;Epoch [{epoch}/{num_epochs}], Loss: {loss.item():.4f}&#039;</span>)
+        
+        <span class="tok-comment"># Sample text</span>
+        sample_input <span class="tok-operator">=</span> torch.<span class="tok-call">tensor</span>([char_to_ix[data[start]]], dtype<span class="tok-operator">=</span>torch.long).<span class="tok-call">unsqueeze</span>(<span class="tok-number">0</span>).<span class="tok-call">to</span>(device)
+        h_sample <span class="tok-operator">=</span> model.<span class="tok-call">init_hidden</span>(<span class="tok-number">1</span>)
+        sampled_chars <span class="tok-operator">=</span> []
+        
+        <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">200</span>):  <span class="tok-comment"># Generate 200 characters</span>
+            output, h_sample <span class="tok-operator">=</span> <span class="tok-call">model</span>(sample_input, h_sample)
+            prob <span class="tok-operator">=</span> torch.nn.functional.<span class="tok-call">softmax</span>(output[<span class="tok-operator">-</span><span class="tok-number">1</span>], dim<span class="tok-operator">=</span><span class="tok-number">0</span>).<span class="tok-call">detach</span>().<span class="tok-call">cpu</span>().<span class="tok-call">numpy</span>()
+            char_index <span class="tok-operator">=</span> np.random.<span class="tok-call">choice</span>(vocab_size, p<span class="tok-operator">=</span>prob)
+            sampled_chars.<span class="tok-call">append</span>(ix_to_char[char_index])
+            sample_input <span class="tok-operator">=</span> torch.<span class="tok-call">tensor</span>([[char_index]], dtype<span class="tok-operator">=</span>torch.long).<span class="tok-call">to</span>(device)
+        
+        <span class="tok-builtin">print</span>(<span class="tok-string">&quot;----\n&quot;</span> <span class="tok-operator">+</span> <span class="tok-string">&#039;&#039;</span>.<span class="tok-call">join</span>(sampled_chars) <span class="tok-operator">+</span> <span class="tok-string">&quot;\n----&quot;</span>)
+</code></pre>
+      <p>Here are the results at various iterations:</p>
+      <p>Iteration 100, Loss: 1.6708</p>
+      <pre><code class="language-text">ls yor hares.
+Wut firnsty, sir. his fnor,
+Whasry tneash,
+Hhi, rity that hy esilk arh to btirely
+
+MNNREINS:
+Sey cood afcirssest to if im prowets ally
+
+MitiEhithe the dide ade &#039;rone unot onith the the y
+</code></pre>
+      <p>Iteration 1000, Loss: 0.3475</p>
+      <pre><code class="language-text">&amp;n; graiply hers worn woulds that and fure
+aforitiue.
+
+CORIOLANUS:
+What these are to her humble weld,
+Hew your them aon: had mafeed and him.
+
+COMINIUS:
+Not all in of amgin, whem suf&#039;er.
+</code></pre>
+      <p>Iteration 3000, Loss: 0.3289</p>
+      <pre><code class="language-text">aman&#039;Nt, shail her bay.
+
+KING RICHARD III:
+You speak too bitterly.
+
+DUCHESS OF YORK:
+Hear me a word;
+For I, that scomfort, thou know&#039;st, that reach of long
+To be slaze them safety of your grace makes 
+</code></pre>
+      <p>It seems like the LSTM performs much better than the RNN we made previously, though we definitely made a much more comprehensive model (much larger hidden size, 3x more layers, longer sequence length and batching the updates).</p>
+      <p>In my experimentation, I found that having a longer sequence length reduced the amount of memorization and sentences being printed verbatim from the dataset. Batching also improved the loss optimization a lot!</p>
+      <p>That’s all for this project, thanks for reading!</p>
       <h2 id="references">References</h2>
     </article>
   </main>
