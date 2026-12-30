@@ -1,5 +1,42 @@
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
 import { Marked } from "marked";
 import { escapeHtml } from "./html.mjs";
+
+export async function readMarkdownEntries(directory, requiredFields) {
+  const fileNames = (await readdir(directory))
+    .filter((fileName) => fileName.endsWith(".md") && !fileName.startsWith("_"))
+    .sort();
+
+  return Promise.all(fileNames.map(async (fileName) => {
+    const source = await readFile(path.join(directory, fileName), "utf8");
+    const frontMatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+    if (!frontMatter) {
+      throw new Error(`${fileName} is missing front matter.`);
+    }
+
+    const metadata = Object.create(null);
+    for (const line of frontMatter[1].split(/\r?\n/)) {
+      const separator = line.indexOf(":");
+      if (separator !== -1) {
+        metadata[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
+      }
+    }
+
+    for (const field of requiredFields) {
+      if (!metadata[field]) {
+        throw new Error(`${fileName} is missing '${field}'.`);
+      }
+    }
+
+    return {
+      fileName,
+      slug: path.basename(fileName, ".md"),
+      metadata,
+      body: source.slice(frontMatter[0].length)
+    };
+  }));
+}
 
 const PYTHON_KEYWORDS = new Set([
   "and", "as", "assert", "async", "await", "break", "class", "continue",
@@ -149,6 +186,6 @@ function formatArticleContent(content) {
     .join("\n");
 }
 
-export function renderProjectMarkdown(body) {
+export function renderMarkdown(body) {
   return formatArticleContent(markdown.parse(body, { gfm: true }));
 }

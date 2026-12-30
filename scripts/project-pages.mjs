@@ -1,33 +1,11 @@
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
 import { escapeHtml, renderDifficultyTag, renderTemplate } from "./html.mjs";
-import { renderProjectMarkdown } from "./project-markdown.mjs";
+import { readMarkdownEntries, renderMarkdown } from "./markdown.mjs";
 
-function parseProject(source, fileName) {
-  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-  if (!match) {
-    throw new Error(`${fileName} is missing front matter.`);
-  }
-
-  const metadata = Object.create(null);
-  for (const line of match[1].split(/\r?\n/)) {
-    const separator = line.indexOf(":");
-    if (separator !== -1) {
-      metadata[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
-    }
-  }
-
-  for (const field of ["title", "description", "lead", "date"]) {
-    if (!metadata[field]) {
-      throw new Error(`${fileName} is missing '${field}'.`);
-    }
-  }
-
+function prepareProject({ fileName, slug, metadata, body }) {
   if (metadata.thumbnail && !metadata.thumbnail_alt) {
     throw new Error(`${fileName} is missing 'thumbnail_alt'.`);
   }
 
-  const slug = path.basename(fileName, ".md");
   const output = metadata.output || `blog/${slug}.html`;
   if (!/^blog\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(output)) {
     throw new Error(`${fileName} has an invalid output path: ${output}`);
@@ -38,23 +16,17 @@ function parseProject(source, fileName) {
     throw new Error(`${fileName} must use a positive integer for 'order'.`);
   }
 
-  return { slug, output, order, metadata, body: source.slice(match[0].length) };
+  return { slug, output, order, metadata, body };
 }
 
 export async function readProjects(projectsDirectory) {
-  const fileNames = (await readdir(projectsDirectory))
-    .filter((fileName) => fileName.endsWith(".md") && !fileName.startsWith("_"))
-    .sort();
+  const entries = await readMarkdownEntries(projectsDirectory, ["title", "description", "lead", "date"]);
 
-  if (!fileNames.length) {
+  if (!entries.length) {
     throw new Error("No project source files were found.");
   }
 
-  const projects = await Promise.all(fileNames.map(async (fileName) => {
-    const source = await readFile(path.join(projectsDirectory, fileName), "utf8");
-    return parseProject(source, fileName);
-  }));
-
+  const projects = entries.map(prepareProject);
   const outputs = new Set();
   for (const project of projects) {
     if (outputs.has(project.output)) {
@@ -76,7 +48,7 @@ export function renderProjectArticle(layout, { metadata, body }) {
     difficulty_tag: difficulty ? `\n${difficulty}` : "",
     back_url: escapeHtml(metadata.back_url || "../projects.html"),
     back_label: escapeHtml(metadata.back_label || "Projects"),
-    content: renderProjectMarkdown(body)
+    content: renderMarkdown(body)
   });
 }
 
