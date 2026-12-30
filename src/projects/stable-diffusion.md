@@ -4,9 +4,10 @@ description: A complete lecture-style walkthrough of Stable Diffusion and Latent
 lead: A step-by-step lecture walkthrough of how Stable Diffusion works, covering generative modeling, forward and reverse diffusion, Variational Autoencoders, CLIP text conditioning, cross-attention in U-Net, and PyTorch implementation.
 date: 2026
 difficulty: 5
-output: blog/stable-diffusion.html
-back_url: ../projects.html
-back_label: Projects
+summary: Exploring how Stable Diffusion generates images in latent space through forward noise addition, iterative denoising, and text conditioning.
+thumbnail: assets/images/stable_diffusion/avt.png
+thumbnail_alt: Stable Diffusion architecture overview
+order: 30
 ---
 
 <p>In this project, we walk through the complete architecture, mathematics, and PyTorch implementation of <strong>Stable Diffusion</strong> (originally introduced as the <em>Latent Diffusion Model</em> by Rombach et al., CVPR 2022). Following a structured lecture progression, we start from the intuition behind generative and diffusion models, derive Variational Autoencoders and the Evidence Lower Bound (ELBO), unpack every component of Stable Diffusion, and finish with practical code using Hugging Face <code>diffusers</code> and PyTorch.</p>

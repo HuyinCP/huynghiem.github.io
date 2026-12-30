@@ -4,9 +4,10 @@ description: A complete lecture walkthrough of Visual Question Answering (VQA), 
 lead: Building and benchmarking Visual Question Answering systems step by step: from flattened-pixel MLP and ResNet50 + BiLSTM baselines to fine-tuned ViT + BERT, fusion ablations, Bottom-Up Top-Down attention, counterfactual debiasing, and zero-shot LLaVA-1.5 inference.
 date: 2026
 difficulty: 4
-output: blog/visual-question-answering.html
-back_url: ../projects.html
-back_label: Projects
+summary: Building and benchmarking Visual Question Answering models from MLP and CNN+BiLSTM to fine-tuned ViT+BERT, fusion ablations, debiasing, and 4-bit LLaVA inference.
+thumbnail: assets/images/vqa/avt.png
+thumbnail_alt: Three-stage Visual Question Answering framework: Features Extraction, Features Fusion, and Answer Generator
+order: 50
 ---
 
 <p>In this project, we walk step by step through <strong>Visual Question Answering (VQA)</strong>, one of the foundational benchmarks of multimodal deep learning. Given an input image and a free-form natural language question about that image, a VQA system must extract visual semantics, understand linguistic intent, align both modalities, and output an accurate answer. Following a structured lecture progression, we start from core problem framing and datasets (<strong>VQAv2</strong> and <strong>ViInfographicVQA</strong>), implement three progressively stronger architectures in PyTorch (<strong>MLP</strong>, <strong>CNN + BiLSTM</strong>, and <strong>ViT + BERT</strong>), run controlled ablations on fusion operators and post-fusion networks, and conclude with modern research directions including <strong>Bottom-Up and Top-Down Attention</strong>, <strong>language bias debiasing (VQA-CP, CSS, RUBi)</strong>, and <strong>Large Vision-Language Models (LLaVA)</strong>.</p>

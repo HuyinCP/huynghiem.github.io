@@ -4,9 +4,10 @@ description: A PyTorch implementation of an LSTM language model compared with a 
 lead: In this project, I build an LSTM-based model with PyTorch and compare its sentence-generation performance with the RNN model from an earlier project.
 date: Published 11 January 2025
 difficulty: 3
-output: blog/lstm-from-scratch.html
-back_url: ../projects.html
-back_label: Projects
+summary: In this project, I build a LSTM-based model using PyTorch and some math, then compare its sentence-generation performance with an RNN model.
+thumbnail: assets/images/lstm/avt.png
+thumbnail_alt: LSTM project overview
+order: 70
 ---
 
 In this project, I build an LSTM-based model using PyTorch and some mathematics, then compare its performance against the RNN model from the previous project when generating sentences.

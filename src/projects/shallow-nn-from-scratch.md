@@ -4,9 +4,9 @@ description: Building an image-classification neural network from scratch with N
 lead: In this project, I build an image-classification neural network using only NumPy and mathematics.
 date: 30 OCTOBER 2024
 difficulty: 2
-output: blog/shallow-nn-from-scratch.html
-back_url: ../projects.html
-back_label: Projects
+thumbnail: assets/images/snn/avt.png
+thumbnail_alt: Layer representations in a neural network for handwritten digit classification
+order: 90
 ---
 
 In this project, we’re going to build a simple neural network from scratch using NumPy.

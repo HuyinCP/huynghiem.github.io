@@ -1,15 +1,11 @@
 (() => {
   const svg = document.getElementById("knowledge-graph");
-  const source = document.getElementById("graph-data");
-  if (!svg || !source) return;
+  if (!svg || typeof knowledgeGraphData === "undefined") return;
 
-  let data;
-  try {
-    data = JSON.parse(source.textContent);
-  } catch (error) {
-    console.error("Unable to read knowledge graph data.", error);
-    return;
-  }
+  const data = {
+    nodes: knowledgeGraphData.nodes.map((node) => ({ ...node })),
+    links: knowledgeGraphData.links
+  };
 
   const namespace = "http://www.w3.org/2000/svg";
   const viewBox = svg.viewBox.baseVal;
@@ -37,16 +33,6 @@
   let panState = null;
   let panX = 0;
   let panY = 0;
-  const projectCount = data.nodes.filter((node) => node.type === "project").length;
-  const topicCount = data.nodes.filter((node) => node.type === "topic").length;
-  const projectCountElement = document.getElementById("graph-project-count");
-  const topicCountElement = document.getElementById("graph-topic-count");
-  if (projectCountElement) {
-    projectCountElement.textContent = `${projectCount} ${projectCount === 1 ? "project" : "projects"}`;
-  }
-  if (topicCountElement) {
-    topicCountElement.textContent = `${topicCount} ${topicCount === 1 ? "topic" : "topics"}`;
-  }
 
   const createSvgElement = (name, attributes = {}) => {
     const element = document.createElementNS(namespace, name);

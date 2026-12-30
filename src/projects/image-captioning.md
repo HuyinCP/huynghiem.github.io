@@ -4,9 +4,10 @@ description: A step-by-step lecture walkthrough of building an end-to-end Image 
 lead: Building an end-to-end Image Captioning pipeline from scratch: collecting an astronomy dataset with Selenium, extracting visual features with pretrained VGG16, implementing a Transformer encoder-decoder in TensorFlow/Keras, and evaluating captions with Perplexity and BLEU.
 date: 2026
 difficulty: 4
-output: blog/image-captioning.html
-back_url: ../projects.html
-back_label: Projects
+summary: Combining computer vision and natural language generation to automatically describe the contents of an image.
+thumbnail: assets/images/img_captioning/avt.png
+thumbnail_alt: Image Captioning project overview
+order: 40
 ---
 
 <p>In this project, we walk through the complete pipeline for building an <strong>Image Captioning</strong> system that automatically generates descriptive natural-language captions from input images. Following a structured lecture progression, we cover problem framing, automated dataset collection with Selenium, image and text preprocessing, combining a pretrained <strong>VGG16</strong> CNN backbone with a custom <strong>Transformer</strong> encoder-decoder in TensorFlow/Keras, training with masked loss and warmup scheduling, autoregressive inference, and evaluation via <strong>Perplexity</strong> and <strong>BLEU</strong>.</p>

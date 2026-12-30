@@ -4,9 +4,9 @@ description: A short description used by search engines.
 lead: A one-sentence introduction displayed below the title.
 date: 16 OCTOBER 2026
 difficulty: 3
-output: blog/project-file-name.html
-back_url: ../projects.html
-back_label: Projects
+summary: A short description for the Projects page.
+thumbnail: assets/images/project-placeholder.svg
+thumbnail_alt: Project overview
 ---
 
 <p class="draft-note"><strong>Writing prompt:</strong> Explain the goal of this project and what you hope to learn.</p>

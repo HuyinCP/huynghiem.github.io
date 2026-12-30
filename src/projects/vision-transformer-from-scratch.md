@@ -4,9 +4,9 @@ description: A Vision Transformer implementation for image classification.
 lead: In this project, I build a Vision Transformer for image classification.
 date: Published 08 March 2025
 difficulty: 4
-output: blog/vision-transformer-from-scratch.html
-back_url: ../projects.html
-back_label: Projects
+thumbnail: assets/images/vit/avt.png
+thumbnail_alt: Vision Transformer project overview
+order: 10
 ---
 
 In this project, I build a Vision Transformer for image classification.
