@@ -144,31 +144,52 @@ a:focus-visible {
 
 .achievement-empty {
   max-width: 720px;
-  margin-top: 52px;
-  padding: clamp(32px, 5vw, 56px);
-  background: #fcfbfe;
+  margin: 32px 0 0;
+  padding: clamp(20px, 4vw, 32px);
+  color: var(--muted);
+  background: var(--wash);
   border: 1px solid #ebe8f0;
   border-radius: 12px;
-  box-shadow: 0 18px 44px rgba(52, 42, 70, 0.04);
 }
 
-.achievement-empty-mark {
-  color: #a58abf;
-  font-size: 28px;
+.achievement-entry {
+  text-decoration: none;
 }
 
-.achievement-empty h2 {
-  margin: 12px 0 8px;
-  color: var(--ink);
-  font-size: 25px;
-  letter-spacing: -.04em;
+.achievement-entry:not(:has(.achievement-cover)) {
+  grid-template-columns: 1fr;
 }
 
-.achievement-empty p {
-  margin: 0;
+.achievement-entry:hover h2,
+.achievement-entry:focus-visible h2 {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.achievement-cover {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.achievement-entry .listing-date,
+.achievement-story .listing-date {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
+}
+
+.achievement-story .listing-date {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.achievement-story img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
 .travel-list {
@@ -1082,6 +1103,13 @@ a:focus-visible {
   .listing { grid-template-columns: 1fr; gap: 0; }
   .listing > a:has(.project-image) { grid-column: 1; grid-row: auto; margin: 20px 0 0; max-width: 350px; }
 
+  .achievement-cover {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 350px;
+    margin-top: 20px;
+  }
+
   .article {
     padding: 0 7px;
   }
@@ -1110,6 +1138,20 @@ a:focus-visible {
   .graph-directory {
     padding-top: 54px;
     padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 500px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+    text-align: center;
+  }
+
+  .nav a {
+    padding: 4px 0;
+    font-size: 12px;
   }
 }
 
