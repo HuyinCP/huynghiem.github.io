@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I give an overview of how basis functions are used in linear regression models. Then, I derive the solution to an OLS problem with basis functions involved.">
+  <title>Basis Functions in Linear Regression Models, with an OLS example · Huy</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: {
+        fontCache: "global"
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../blogs.html" aria-current="page">Technical Blog</a>
+    <a href="../achievements.html">Achievements</a>
+    <a href="../travel.html">Travel</a>
+    <a href="../knowledge_graph.html">Knowledge Graph</a>
+  </nav>
+
+  <main class="wrap" id="main-content">
+    <article class="article">
+      <p class="article-back"><a href="../blogs.html">Technical Blog</a></p>
+
+      <header class="article-header">
+        <p class="graph-eyebrow">Technical Blog</p>
+        <h1>Basis Functions in Linear Regression Models, with an OLS example</h1>
+        <p class="article-lead">I give an overview of how basis functions are used in linear regression models. Then, I derive the solution to an OLS problem with basis functions involved.</p>
+      </header>
+
+      <p>In the field of supervised learning, one of the most fundamental linear models is the Linear Regression model.</p>
+
+      <p>Let’s begin with a quick recap on how to mathematically set up a linear regression model:</p>
+
+      <h2>Basic Linear Regression</h2>
+
+      <p><strong><u>Step 1: Define hypothesis space H</u></strong></p>
+
+      <div class="equation-block">
+        \[H = f : f(x) = w_0 + w_1 x\]
+      </div>
+
+      <p>Whereby $w_0$ and $w_1$ are parameters of the model, and $w_0, w_1 \mathrel{\epsilon} R$</p>
+
+      <p>The goal is to find the optimal values of $w_0$ and $w_1$ that best fit the data.</p>
+
+      <p><strong><u>Step 2: Define the loss function and ERM</u></strong></p>
+
+      <p>Firstly, we need to define a loss function:</p>
+
+      <div class="equation-block">
+        \[L(y', y) = \frac{1}{2}(y' - y)^2\]
+      </div>
+
+      <p>Then, the empirical risk minimization problem becomes:</p>
+
+      <div class="equation-block">
+        \[\operatorname*{Min}_{f \mathrel{\epsilon} H} R_{\text{emp}}(f) = \operatorname*{Min}_{w_0, w_1} \frac{1}{2N} \sum_{i=1}^{N} (\underbrace{w_0 + w_1 x_i}_{y'_i} - y_i)^2\]
+      </div>
+
+      <p><strong><u>Step 3: Solve for the best approximation</u></strong></p>
+
+      <p>To minimize loss, we find the derivative of the empirical loss function, and recognize that loss is minimum at point where derivative value = 0.</p>
+
+      <p>So, we need to find the derivative of the loss function with respect to $w_0$ and $w_1$.</p>
+
+      <h2>General Linear Basis Models</h2>
+
+      <p>The simple linear regression we have seen is quite limited - it is only suitable for 1-dimensional inputs, and can only fit linear relationships. Now, we'll see how linear basis models help us generalize the simple linear regression approach.</p>
+
+      <p>Consider an input $x$ that lies in a higher-dimensional space. We can apply a feature map $\phi(x)$ to transform this input into a new space where we use $\phi(x)$ to model the problem. This transformation allows us to handle non-linear relationships from the original input space while maintaining a linear relationship between the transformed features and target $y$.</p>
+
+      <p><strong><u>Let's use a simple example to illustrate what this all means:</u></strong></p>
+
+      <p>Let's say the relationship between your $x$ and $y$ variables resembles something like $y = x^2$. whereby the relationship between $x$ and $y$ is non-linear. So, the $x$ here is considered as being in a 'space' where it is not straightforward to model $y$ linearly.</p>
+
+      <p>So, we use a feature map $\phi(x) = x^2$ to transform $x$ into a new feature space, where $\phi(x)$ and $y$ have a linear relationship.</p>
+
+      <p>In this example,</p>
+
+      <ol>
+        <li>Original relationship: $y = x^2$</li>
+        <li>Feature map: $\phi(x) = x^2$</li>
+        <li>Transformed relationship: y = $\phi(x)$</li>
+      </ol>
+
+      <p>In the transformed space $\phi(x)$, the relationship is now linear because $y$ is directly proportional to $\phi(x)$.</p>
+
+      <p>From a higher-level perspective, we can see that basis functions allow us to work with non-linear $x$ inputs while having linear parameters that are easy to compute.</p>
+
+      <p><strong><u>Let's mathematically formulate the hypothesis space for the feature map</u></strong></p>
+
+      <p>Considering $x \mathrel{\epsilon} R^d$,</p>
+
+      <div class="equation-block">
+        \[H_M = f : f(x) = \sum_{j=0}^{M-1} w_j \phi_j(x)\]
+      </div>
+
+      <p>Whereby each $\phi_j : R^d \rightarrow R$ is called a basis function or a feature map. Our feature map can also generate multiple features, depending on the value of $M$.</p>
+
+      <p>For example, our feature map $\phi(x)$ could generate $\phi_1(x) = x, \phi_2(x) = x^2$, and more.</p>
+
+      <h2>Applying Linear Basis Models to Ordinary Least Squares</h2>
+
+      <p>Now, let's see how the linear basis models can be used to solve an OLS problem.</p>
+
+      <p>Remember, due to the feature mapping, our $x$ input is modified to be $\phi_j(x_i)$, so the input to our ordinary least squares equation becomes $w_j \phi_j(x_i)$, where loss = $w_j \phi_j(x_i) - y_i$</p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        \operatorname*{Min}_{f \mathrel{\epsilon} H_M} R_{\text{emp}}(f) &= \operatorname*{Min}_{w \mathrel{\epsilon} R^M} R_{\text{emp}}(w) \\
+        &= \operatorname*{Min}_{w \mathrel{\epsilon} R^M} \frac{1}{2N} \sum_{i=1}^{N} (f(x_i) - y_i)^2 \\
+        &= \operatorname*{Min}_{w \mathrel{\epsilon} R^M} \frac{1}{2N} \sum_{i=1}^{N} (\sum_{j=0}^{M-1} w_j \phi_j(x_i) - y_i)^2
+        \end{aligned}
+        \]
+      </div>
+
+      <p>We can also rewrite the end result in compact form:</p>
+
+      <div class="equation-block">
+        \[\operatorname*{Min}_{w \mathrel{\epsilon} R^M} \frac{1}{2N} \sum_{i=1}^{N} (\sum_{j=0}^{M-1} w_j \phi_j(x_i) - y_i)^2 = \operatorname*{Min}_{w \mathrel{\epsilon} R^M} \frac{1}{2N} \|\Phi w - y\|^2\]
+      </div>
+
+      <p>Whereby</p>
+
+      <div class="equation-block">
+        \[
+        \Phi = \begin{pmatrix}
+        \phi_0(x_1) & \dots & \phi_{M-1}(x_1) \\
+        \phi_0(x_2) & \dots & \phi_{M-1}(x_2) \\
+        \vdots & \ddots & \vdots \\
+        \phi_0(x_N) & \dots & \phi_{M-1}(x_N)
+        \end{pmatrix}
+        \quad
+        w = \begin{pmatrix}
+        w_0 \\
+        w_1 \\
+        \vdots \\
+        w_{M-1}
+        \end{pmatrix}
+        \quad
+        y = \begin{pmatrix}
+        y_1 \\
+        y_2 \\
+        \vdots \\
+        y_N
+        \end{pmatrix}
+        \]
+      </div>
+
+      <p><strong><u>Now, let's solve for the least squares solution</u></strong></p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        \text{Squared Error} &= (\Phi w - y)^T (\Phi w - y) \\
+        &= w^T \Phi^T \Phi w - \Phi^T w^T y - y^T \Phi w + y^T y \\
+        &= y^T y - 2 w^T \Phi^T y + w^T \Phi^T \Phi w \\[16pt]
+        \triangle \text{ Squared Error} &= \frac{d}{dw} (y^T y - 2 w^T \Phi^T y + w^T \Phi^T \Phi w) \\
+        &= -2\Phi^T y + 2\Phi^T \Phi w
+        \end{aligned}
+        \]
+      </div>
+
+      <p>Let $\triangle$ Squared Error = 0, then:</p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        2\Phi^T \Phi w &= 2\Phi^T y \\
+        \Phi^T \Phi w &= \Phi^T y \\
+        w &= (\Phi^T \Phi)^{-1} \Phi^T y
+        \end{aligned}
+        \]
+      </div>
+
+      <p>Here, we can see how linear basis models can model more complex relationships than simple linear regression models, and we have shown how the least squares solution can be derived relatively simply for the linear basis models too.</p>
+    </article>
+  </main>
+</body>
+</html>
