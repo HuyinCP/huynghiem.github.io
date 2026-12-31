@@ -1,5 +1,7 @@
 ---
 title: Achievement Title
+category: Competitive Programming
+order: 1
 date: 2026-12-30
 summary: Summarize the milestone and why it mattered to you.
 cover: assets/images/achievements/achievement-name/cover.jpg
