@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Travel notes and places from Huy's journey.">
+  <meta name="description" content="Places and dates from Huy's travels.">
   <title>Travel · Huy</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -19,45 +19,43 @@
   </nav>
 
   <main class="wrap" id="main-content">
-    <section class="listing-page" aria-label="Travel">
+    <section class="listing-page" aria-labelledby="travel-title">
+      <header class="page-intro">
+        <h1 id="travel-title">Travel</h1>
+        <p>Places I have visited and routes from Ho Chi Minh City.</p>
+      </header>
+
       <div class="travel-layout">
-        <div class="travel-list">
-          <a class="travel-entry" href="travel/da-nang-august-2024.html">
-            <p class="listing-date">August 2024</p>
-            <h2>Da Nang</h2>
-            <p>A travel note and photographs from Da Nang will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/hanoi-december-2024.html">
-            <p class="listing-date">December 2024</p>
-            <h2>Hanoi</h2>
-            <p>A travel note and photographs from Hanoi will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/singapore-march-2025.html">
-            <p class="listing-date">March 2025</p>
-            <h2>Singapore</h2>
-            <p>A travel note and photographs from Singapore will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/ho-chi-minh-city-december-2025.html">
-            <p class="listing-date">December 2025</p>
-            <h2>Ho Chi Minh City</h2>
-            <p>A travel note and photographs from Ho Chi Minh City will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/taiwan-march-2026.html">
-            <p class="listing-date">March 2026</p>
-            <h2>Taiwan</h2>
-            <p>A travel note and photographs from Taiwan will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/hanoi-july-2026.html">
-            <p class="listing-date">July 2026</p>
-            <h2>Hanoi</h2>
-            <p>A travel note and photographs from Hanoi will be added here.</p>
-          </a>
-          <a class="travel-entry" href="travel/da-nang-december-2026.html">
-            <p class="listing-date">December 2026</p>
-            <h2>Da Nang</h2>
-            <p>A travel note and photographs from Da Nang will be added here.</p>
-          </a>
-        </div>
+        <ul class="travel-list">
+          <li class="travel-entry" data-places="da-nang">
+            <span class="travel-place">Da Nang</span>
+            <time class="travel-date" datetime="2024-08">August 2024</time>
+          </li>
+          <li class="travel-entry" data-places="hanoi">
+            <span class="travel-place">Hanoi</span>
+            <time class="travel-date" datetime="2024-12">December 2024</time>
+          </li>
+          <li class="travel-entry" data-places="singapore">
+            <span class="travel-place">Singapore</span>
+            <time class="travel-date" datetime="2025-03">March 2025</time>
+          </li>
+          <li class="travel-entry" data-places="ho-chi-minh-city">
+            <span class="travel-place">Ho Chi Minh City</span>
+            <time class="travel-date" datetime="2025-12">December 2025</time>
+          </li>
+          <li class="travel-entry" data-places="taipei,taoyuan">
+            <span class="travel-place">Taiwan</span>
+            <time class="travel-date" datetime="2026-03">March 2026</time>
+          </li>
+          <li class="travel-entry" data-places="hanoi">
+            <span class="travel-place">Hanoi</span>
+            <time class="travel-date" datetime="2026-07">July 2026</time>
+          </li>
+          <li class="travel-entry" data-places="da-nang">
+            <span class="travel-place">Da Nang</span>
+            <time class="travel-date" datetime="2026-12">December 2026</time>
+          </li>
+        </ul>
 
         <section class="travel-map-section" aria-labelledby="travel-map-title">
           <div class="travel-map-heading">

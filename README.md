@@ -9,7 +9,7 @@ My personal website brings together my AI projects, technical writing, and trave
 - **Home** introduces me and links to my profiles.
 - **Projects** collects my AI project write-ups, with illustrations, explanations, and results where available.
 - **Technical Blog** contains notes on ideas I'd like to explore in more depth.
-- **Achievements** shares the experiences and photos behind my milestones.
+- **Achievements** lists my awards, competitions, and scholarships.
 - **Travel** shows the places I've visited and the routes from Ho Chi Minh City.
 - **Knowledge Graph** maps the connections between projects and the topics they cover.
 
