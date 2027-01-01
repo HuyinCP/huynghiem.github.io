@@ -1,13 +1,13 @@
 # Web chạy thế nào?
 
-Mình viết bài Projects và Achievements trong `src/`. Lệnh `npm run build` tạo các trang của hai mục này và cập nhật Knowledge Graph. Khi mở web, trình duyệt tải HTML, CSS và JavaScript đã có sẵn. [Mã build](../scripts/build.mjs) · [Trang chủ](../index.html)
+Mình viết bài Projects trong `src/`. Lệnh `npm run build` tạo các trang Projects và cập nhật Knowledge Graph. Khi mở web, trình duyệt tải HTML, CSS và JavaScript đã có sẵn. [Mã build](../scripts/build.mjs) · [Trang chủ](../index.html)
 
 ```mermaid
 flowchart TD
     Source["src/ · bài Markdown, mẫu HTML và dữ liệu đồ thị"]
     Build["scripts/build.mjs"]
-    Generated["projects.html, achievements.html, knowledge_graph.html<br/>Bài chi tiết trong blog/ và achievements/<br/>assets/js/knowledge-graph-data.js"]
-    Manual["index.html, blogs.html, travel.html<br/>Bài viết tay trong blog/ và travel/"]
+    Generated["projects.html, knowledge_graph.html<br/>Bài chi tiết trong blog/<br/>assets/js/knowledge-graph-data.js"]
+    Manual["index.html, blogs.html, achievements.html, travel.html<br/>Bài viết tay trong blog/"]
     Assets["assets/ · CSS, JavaScript, ảnh và PDF"]
     Pages["GitHub Pages"]
     Browser["Trình duyệt"]
@@ -39,7 +39,7 @@ Muốn sửa nút hoặc cạnh thì mở [dữ liệu gốc](../src/knowledge-g
 
 ## Ý tưởng để sau — gom dữ liệu Travel
 
-Hiện ngày và link chuyến đi phải khớp ở danh mục và trong dữ liệu bản đồ. Có thể gom chúng vào một tệp để lần sau chỉ sửa một chỗ. [Danh mục](../travel.html#L24-L60) · [Cách bản đồ đối chiếu link](../assets/js/travel-map.js#L309-L337)
+Hiện danh sách chuyến đi nằm ở [travel.html](../travel.html#L28-L58) và tọa độ bản đồ nằm ở [travel-map.js](../assets/js/travel-map.js#L69-L116). Có thể gom chúng vào một tệp để lần sau chỉ sửa một chỗ.
 
 ```mermaid
 flowchart LR

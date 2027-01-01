@@ -1,14 +1,3 @@
-import { escapeHtml, renderTemplate } from "./html.mjs";
-
-function renderDirectoryCard(node, url, index) {
-  const { title, subtitle } = node.directory;
-  const number = String(index + 1).padStart(2, "0");
-  return `          <a class="graph-project-card" data-project="${escapeHtml(node.id)}" href="${escapeHtml(url)}">
-            <span class="graph-card-number">${number}</span>
-            <span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(subtitle)}</small></span>
-          </a>`;
-}
-
 export function renderKnowledgeGraph(layout, graph, projects) {
   const nodesById = new Set(graph.nodes.map(({ id }) => id));
   if (nodesById.size !== graph.nodes.length) {
@@ -22,23 +11,17 @@ export function renderKnowledgeGraph(layout, graph, projects) {
   }
 
   const projectUrls = new Map(projects.map(({ slug, output }) => [slug, output]));
-  const projectNodes = graph.nodes.filter(({ type }) => type === "project");
-  const cards = projectNodes
-    .sort((first, second) => first.directory.order - second.directory.order)
-    .map((node, index) => {
-      const url = projectUrls.get(node.project);
-      if (!url) {
-        throw new Error(`Knowledge Graph node '${node.id}' refers to an unknown project: ${node.project}.`);
-      }
-      return renderDirectoryCard(node, url, index);
-    })
-    .join("\n");
+  for (const node of graph.nodes) {
+    if (node.type === "project" && !projectUrls.has(node.project)) {
+      throw new Error(`Knowledge Graph node '${node.id}' refers to an unknown project: ${node.project}.`);
+    }
+  }
 
   const nodes = graph.nodes.map(({ id, type, label, x, y }) => ({ id, type, label, x, y }));
   const browserData = JSON.stringify({ nodes, links: graph.links }, null, 2);
 
   return {
-    page: renderTemplate(layout, { cards }),
+    page: layout,
     data: `const knowledgeGraphData = ${browserData};\n`
   };
 }

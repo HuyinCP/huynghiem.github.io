@@ -74,12 +74,7 @@ if (travelMapElement) {
     name: "Ho Chi Minh City",
     coordinates: [106.7008, 10.7769],
     isOrigin: true,
-    visits: [
-      {
-        date: "December 2025",
-        url: "travel/ho-chi-minh-city-december-2025.html",
-      },
-    ],
+    visits: ["December 2025"],
   };
 
   const outboundDestinations = [
@@ -88,68 +83,35 @@ if (travelMapElement) {
       name: "Da Nang",
       coordinates: [108.2062, 16.0471],
       curvature: 0.24,
-      visits: [
-        {
-          date: "August 2024",
-          url: "travel/da-nang-august-2024.html",
-        },
-        {
-          date: "December 2026",
-          url: "travel/da-nang-december-2026.html",
-        },
-      ],
+      visits: ["August 2024", "December 2026"],
     },
     {
       id: "hanoi",
       name: "Hanoi",
       coordinates: [105.8522, 21.0285],
       curvature: 0.28,
-      visits: [
-        {
-          date: "December 2024",
-          url: "travel/hanoi-december-2024.html",
-        },
-        {
-          date: "July 2026",
-          url: "travel/hanoi-july-2026.html",
-        },
-      ],
+      visits: ["December 2024", "July 2026"],
     },
     {
       id: "singapore",
       name: "Singapore",
       coordinates: [103.8519, 1.2903],
       curvature: -0.26,
-      visits: [
-        {
-          date: "March 2025",
-          url: "travel/singapore-march-2025.html",
-        },
-      ],
+      visits: ["March 2025"],
     },
     {
       id: "taipei",
       name: "Taipei",
       coordinates: [121.5645, 25.034],
       curvature: 0.17,
-      visits: [
-        {
-          date: "March 2026",
-          url: "travel/taiwan-march-2026.html",
-        },
-      ],
+      visits: ["March 2026"],
     },
     {
       id: "taoyuan",
       name: "Taoyuan",
       coordinates: [121.301, 24.9936],
       curvature: 0.25,
-      visits: [
-        {
-          date: "March 2026",
-          url: "travel/taiwan-march-2026.html",
-        },
-      ],
+      visits: ["March 2026"],
     },
   ];
 
@@ -229,8 +191,8 @@ if (travelMapElement) {
   }
 
   for (const place of allPlaces) {
-    const visitLinks = place.visits
-      .map((visit) => `<li><a href="${visit.url}">${visit.date}</a></li>`)
+    const visitItems = place.visits
+      .map((date) => `<li>${date}</li>`)
       .join("");
     const originBadge = place.isOrigin
       ? '<p class="travel-popup-badge">Origin</p>'
@@ -243,7 +205,7 @@ if (travelMapElement) {
       <div class="travel-map-popup">
         ${originBadge}
         <h3>${place.name}</h3>
-        <ul>${visitLinks}</ul>
+        <ul>${visitItems}</ul>
       </div>
     `);
 
@@ -306,34 +268,24 @@ if (travelMapElement) {
     mapBounds.extend(place.coordinates);
   }
 
-  const entryLinks = document.querySelectorAll(".travel-list .travel-entry");
-  for (const entryLink of entryLinks) {
-    const entryHref = entryLink.getAttribute("href");
-    if (!entryHref) {
+  const entryItems = document.querySelectorAll(".travel-list .travel-entry");
+  for (const entryItem of entryItems) {
+    const placeIds = (entryItem.dataset.places || "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean);
+    if (!placeIds.length) {
       continue;
     }
 
-    const matchingPlaces = allPlaces.filter((place) =>
-      place.visits.some((visit) => visit.url === entryHref),
-    );
-    if (!matchingPlaces.length) {
-      continue;
-    }
-
-    const targetIds = matchingPlaces.some((place) => place.isOrigin)
+    const targetIds = placeIds.includes(origin.id)
       ? allOutboundIds
-      : matchingPlaces.map((place) => place.id);
+      : placeIds;
 
-    entryLink.addEventListener("mouseenter", () => {
+    entryItem.addEventListener("mouseenter", () => {
       setHighlightedRoutes(targetIds);
     });
-    entryLink.addEventListener("mouseleave", () => {
-      setHighlightedRoutes([]);
-    });
-    entryLink.addEventListener("focus", () => {
-      setHighlightedRoutes(targetIds);
-    });
-    entryLink.addEventListener("blur", () => {
+    entryItem.addEventListener("mouseleave", () => {
       setHighlightedRoutes([]);
     });
   }
@@ -378,9 +330,9 @@ if (travelMapElement) {
         "line-join": "round",
       },
       paint: {
-        "line-color": "#9b77bd",
+        "line-color": "#8a8a8a",
         "line-width": ["interpolate", ["linear"], ["zoom"], 3, 6, 7, 10],
-        "line-opacity": 0.22,
+        "line-opacity": 0.2,
         "line-blur": 3,
       },
     });
@@ -399,11 +351,11 @@ if (travelMapElement) {
           ["linear"],
           ["line-progress"],
           0,
-          "rgba(88, 53, 128, 0.96)",
+          "rgba(70, 70, 70, 0.92)",
           0.55,
-          "rgba(131, 92, 174, 0.88)",
+          "rgba(99, 99, 99, 0.85)",
           1,
-          "rgba(155, 119, 189, 0.72)",
+          "rgba(136, 136, 136, 0.72)",
         ],
         "line-width": ["interpolate", ["linear"], ["zoom"], 3, 2.2, 7, 3.4],
         "line-opacity": 0.9,
@@ -420,7 +372,7 @@ if (travelMapElement) {
         "line-join": "round",
       },
       paint: {
-        "line-color": "#5d3988",
+        "line-color": "#333333",
         "line-width": ["interpolate", ["linear"], ["zoom"], 3, 3.4, 7, 4.8],
         "line-opacity": 0.98,
       },
@@ -446,8 +398,8 @@ if (travelMapElement) {
             3,
             ["*", 5, ["get", "envelope"]],
           ],
-          "circle-color": "#9b77bd",
-          "circle-opacity": ["*", 0.35, ["get", "envelope"]],
+          "circle-color": "#777777",
+          "circle-opacity": ["*", 0.3, ["get", "envelope"]],
           "circle-blur": 0.6,
         },
       });
@@ -464,7 +416,7 @@ if (travelMapElement) {
           ],
           "circle-color": "#ffffff",
           "circle-stroke-width": 1.6,
-          "circle-stroke-color": "#654386",
+          "circle-stroke-color": "#464646",
           "circle-opacity": ["*", 0.95, ["get", "envelope"]],
           "circle-stroke-opacity": ["*", 0.95, ["get", "envelope"]],
         },
