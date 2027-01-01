@@ -1,6 +1,6 @@
 # Nghiem Quang Huy's Personal Website
 
-My personal website brings together my AI projects, technical writing, and travel notes.
+My personal website brings together my AI projects, technical writing, achievements, and travels.
 
 [Visit the website](https://huyincp.github.io/huynghiem.github.io/)
 
@@ -20,4 +20,4 @@ My personal website brings together my AI projects, technical writing, and trave
 
 ## Projects preview
 
-[![Screenshot of the Projects page showing the project list, difficulty ratings, and thumbnails](assets/images/projects-page.png)](https://huyincp.github.io/huynghiem.github.io/projects.html)
+[![Poster grid showing thumbnails of all 9 AI and deep learning projects](assets/images/projects-poster.png)](https://huyincp.github.io/huynghiem.github.io/projects.html)
