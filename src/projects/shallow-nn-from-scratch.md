@@ -734,3 +734,11 @@ Here, $\alpha$ is the learning rate that we need to define and tune.
 4. We repeat this process until we reach the chosen iteration limit or are satisfied with the model’s performance.
 
 <h2 id="references">References</h2>
+
+<ol>
+  <li>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener noreferrer">Learning representations by back-propagating errors</a>. <em>Nature</em>, 323, 533–536.</li>
+  <li>LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). <a href="https://doi.org/10.1109/5.726791" target="_blank" rel="noopener noreferrer">Gradient-Based Learning Applied to Document Recognition (MNIST)</a>. <em>Proceedings of the IEEE</em>, 86(11), 2278–2324.</li>
+  <li>Nair, V., &amp; Hinton, G. E. (2010). <a href="https://www.cs.toronto.edu/~fritz/absps/reluICML.pdf" target="_blank" rel="noopener noreferrer">Rectified Linear Units Improve Restricted Boltzmann Machines</a>. <em>ICML 2010</em>.</li>
+  <li>Nielsen, M. A. (2015). <a href="http://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener noreferrer">Neural Networks and Deep Learning (Chapters 1–2)</a>. <em>Determination Press</em>.</li>
+  <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Deep Learning (Chapter 6: Deep Feedforward Networks)</a>. <em>MIT Press</em>.</li>
+</ol>

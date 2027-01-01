@@ -1190,13 +1190,20 @@ print(f"Prediction: {generated_text.split('### ASSISTANT:')[-1].strip()}")
   <li><strong>Modern VQA moves beyond global classification:</strong> Object-level attention (Bottom-Up and Top-Down), counterfactual and auxiliary-branch debiasing (VQA-CP, CSS, RUBi), and generative LVLMs (LLaVA) overcome the spatial, statistical, and vocabulary ceilings of classical classifiers.</li>
 </ul>
 
-<h3>References</h3>
+<h3 id="references">References</h3>
 
 <ol>
-  <li>Goyal, Y., Khot, T., Summers-Stay, D., Batra, D., &amp; Parikh, D. (2017). <em>Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering (VQAv2).</em> CVPR 2017.</li>
-  <li>Anderson, P., He, X., Buehler, C., Teney, D., Johnson, M., Gould, S., &amp; Zhang, L. (2018). <em>Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering.</em> CVPR 2018.</li>
-  <li>Agrawal, A., Batra, D., Parikh, D., &amp; Kembhavi, A. (2018). <em>Don't Just Assume; Look and Answer: Overcoming Priors for Visual Question Answering (VQA-CP).</em> CVPR 2018.</li>
-  <li>Cadene, R., Dancette, C., Ben-Younes, H., Cord, M., &amp; Parikh, D. (2019). <em>RUBi: Reducing Unimodal Biases for Visual Question Answering.</em> NeurIPS 2019.</li>
-  <li>Chen, L., Yan, X., Xiao, J., Zhang, H., Pu, S., &amp; Zhuang, Y. (2020). <em>Counterfactual Samples Synthesizing for Robust Visual Question Answering (CSS).</em> CVPR 2020.</li>
-  <li>Liu, H., Li, C., Wu, Q., &amp; Lee, Y. J. (2023). <em>Visual Instruction Tuning (LLaVA).</em> NeurIPS 2023.</li>
+  <li>Antol, S., Agrawal, A., Lu, J., Mitchell, M., Batra, D., Zitnick, C. L., &amp; Parikh, D. (2015). <a href="https://arxiv.org/abs/1505.00468" target="_blank" rel="noopener noreferrer">VQA: Visual Question Answering</a>. <em>ICCV 2015</em>.</li>
+  <li>Goyal, Y., Khot, T., Summers-Stay, D., Batra, D., &amp; Parikh, D. (2017). <a href="https://arxiv.org/abs/1612.00837" target="_blank" rel="noopener noreferrer">Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering (VQAv2)</a>. <em>CVPR 2017</em>.</li>
+  <li>Biten, A. F., Tito, R., Mafla, A., Gomez, L., Rusiñol, M., Valveny, E., Jawahar, C. V., &amp; Karatzas, D. (2019). <a href="https://arxiv.org/abs/1905.13648" target="_blank" rel="noopener noreferrer">Scene Text Visual Question Answering (ST-VQA &amp; ANLS Metric)</a>. <em>ICCV 2019</em>.</li>
+  <li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">Deep Residual Learning for Image Recognition (ResNet)</a>. <em>CVPR 2016</em>.</li>
+  <li>Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., &amp; Houlsby, N. (2021). <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)</a>. <em>ICLR 2021</em>.</li>
+  <li>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>. <em>NAACL-HLT 2019</em>.</li>
+  <li>Nguyen, D. Q., &amp; Nguyen, A. T. (2020). <a href="https://aclanthology.org/2020.findings-emnlp.92/" target="_blank" rel="noopener noreferrer">PhoBERT: Pre-trained language models for Vietnamese</a>. <em>Findings of EMNLP 2020</em>.</li>
+  <li>Anderson, P., He, X., Buehler, C., Teney, D., Johnson, M., Gould, S., &amp; Zhang, L. (2018). <a href="https://arxiv.org/abs/1707.07998" target="_blank" rel="noopener noreferrer">Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering</a>. <em>CVPR 2018</em>.</li>
+  <li>Agrawal, A., Batra, D., Parikh, D., &amp; Kembhavi, A. (2018). <a href="https://arxiv.org/abs/1712.00377" target="_blank" rel="noopener noreferrer">Don't Just Assume; Look and Answer: Overcoming Priors for Visual Question Answering (VQA-CP)</a>. <em>CVPR 2018</em>.</li>
+  <li>Cadene, R., Dancette, C., Ben-Younes, H., Cord, M., &amp; Parikh, D. (2019). <a href="https://arxiv.org/abs/1906.10169" target="_blank" rel="noopener noreferrer">RUBi: Reducing Unimodal Biases for Visual Question Answering</a>. <em>NeurIPS 2019</em>.</li>
+  <li>Chen, L., Yan, X., Xiao, J., Zhang, H., Pu, S., &amp; Zhuang, Y. (2020). <a href="https://arxiv.org/abs/2003.06576" target="_blank" rel="noopener noreferrer">Counterfactual Samples Synthesizing for Robust Visual Question Answering (CSS)</a>. <em>CVPR 2020</em>.</li>
+  <li>Liu, H., Li, C., Wu, Q., &amp; Lee, Y. J. (2023). <a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener noreferrer">Visual Instruction Tuning (LLaVA)</a>. <em>NeurIPS 2023</em>.</li>
+  <li>Dettmers, T., Pagnoni, A., Holtzman, A., &amp; Zettlemoyer, L. (2023). <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener noreferrer">QLoRA: Efficient Finetuning of Quantized LLMs</a>. <em>NeurIPS 2023</em>.</li>
 </ol>

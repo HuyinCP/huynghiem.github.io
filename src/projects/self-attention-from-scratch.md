@@ -310,7 +310,9 @@ class SelfAttention(nn.Module):
 
 <h2 id="references">3. References</h2>
 
-<ul>
-  <li>Sebastian Raschka, <a href="https://sebastianraschka.com/blog/2023/self-attention-from-scratch.html" target="_blank" rel="noopener noreferrer">Understanding and Coding the Self-Attention Mechanism of Large Language Models From Scratch</a> (2023).</li>
-  <li>Ashish Vaswani et al., <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a> (NeurIPS 2017).</li>
-</ul>
+<ol>
+  <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>. <em>NeurIPS 2017</em>.</li>
+  <li>Bahdanau, D., Cho, K., &amp; Bengio, Y. (2015). <a href="https://arxiv.org/abs/1409.0473" target="_blank" rel="noopener noreferrer">Neural Machine Translation by Jointly Learning to Align and Translate</a>. <em>ICLR 2015</em>.</li>
+  <li>Raschka, S. (2023). <a href="https://sebastianraschka.com/blog/2023/self-attention-from-scratch.html" target="_blank" rel="noopener noreferrer">Understanding and Coding the Self-Attention Mechanism of Large Language Models From Scratch</a>. <em>Personal Blog</em>.</li>
+  <li>Alammar, J. (2018). <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">The Illustrated Transformer</a>. <em>Technical Blog</em>.</li>
+</ol>
