@@ -639,3 +639,12 @@ def rnn_step(x_t, h_prev, W_hx, W_hh, b_h):
 
 <h2 id="references">References</h2>
 
+<ol>
+  <li>Elman, J. L. (1990). <a href="https://doi.org/10.1207/s15516709cog1402_1" target="_blank" rel="noopener noreferrer">Finding Structure in Time</a>. <em>Cognitive Science</em>, 14(2), 179–211.</li>
+  <li>Werbos, P. J. (1990). <a href="https://doi.org/10.1109/5.58337" target="_blank" rel="noopener noreferrer">Backpropagation Through Time: What It Does and How to Do It</a>. <em>Proceedings of the IEEE</em>, 78(10), 1550–1560.</li>
+  <li>Bengio, Y., Simard, P., &amp; Frasconi, P. (1994). <a href="https://doi.org/10.1109/72.279181" target="_blank" rel="noopener noreferrer">Learning Long-Term Dependencies with Gradient Descent is Difficult</a>. <em>IEEE Transactions on Neural Networks</em>, 5(2), 157–166.</li>
+  <li>Pascanu, R., Mikolov, T., &amp; Bengio, Y. (2013). <a href="https://arxiv.org/abs/1211.5063" target="_blank" rel="noopener noreferrer">On the difficulty of training recurrent neural networks</a>. <em>ICML 2013</em>.</li>
+  <li>Karpathy, A. (2015). <a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/" target="_blank" rel="noopener noreferrer">The Unreasonable Effectiveness of Recurrent Neural Networks</a>. <em>Andrej Karpathy blog</em> (companion NumPy implementation: <a href="https://gist.github.com/karpathy/d4dee566867f8291f086" target="_blank" rel="noopener noreferrer"><code>min-char-rnn.py</code></a>).</li>
+  <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Deep Learning (Chapter 10: Sequence Modeling: Recurrent and Recursive Nets)</a>. <em>MIT Press</em>.</li>
+</ol>
+

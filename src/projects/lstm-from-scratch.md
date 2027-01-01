@@ -794,3 +794,12 @@ In my experimentation, I found that having a longer sequence length reduced the 
 That’s all for this project, thanks for reading!
 
 <h2 id="references">References</h2>
+
+<ol>
+  <li>Hochreiter, S., &amp; Schmidhuber, J. (1997). <a href="https://doi.org/10.1162/neco.1997.9.8.1735" target="_blank" rel="noopener noreferrer">Long Short-Term Memory</a>. <em>Neural Computation</em>, 9(8), 1735–1780.</li>
+  <li>Gers, F. A., Schmidhuber, J., &amp; Cummins, F. (2000). <a href="https://doi.org/10.1162/089976600300015015" target="_blank" rel="noopener noreferrer">Learning to Forget: Continual Prediction with LSTM</a>. <em>Neural Computation</em>, 12(10), 2451–2471.</li>
+  <li>Olah, C. (2015). <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/" target="_blank" rel="noopener noreferrer">Understanding LSTM Networks</a>. <em>colah's blog</em>.</li>
+  <li>Karpathy, A. (2015). <a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/" target="_blank" rel="noopener noreferrer">The Unreasonable Effectiveness of Recurrent Neural Networks</a>. <em>Andrej Karpathy blog</em>.</li>
+  <li>Pascanu, R., Mikolov, T., &amp; Bengio, Y. (2013). <a href="https://arxiv.org/abs/1211.5063" target="_blank" rel="noopener noreferrer">On the difficulty of training recurrent neural networks</a>. <em>ICML 2013</em>.</li>
+  <li>Kingma, D. P., &amp; Ba, J. (2015). <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener noreferrer">Adam: A Method for Stochastic Optimization</a>. <em>ICLR 2015</em>.</li>
+</ol>

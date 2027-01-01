@@ -588,3 +588,12 @@ class ViTClassifier(nn.Module):
 </figure>
 
 <h2 id="references">5. References</h2>
+
+<ol>
+  <li>Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., &amp; Houlsby, N. (2021). <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>. <em>ICLR 2021</em>.</li>
+  <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>. <em>NeurIPS 2017</em>.</li>
+  <li>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>. <em>NAACL-HLT 2019</em>.</li>
+  <li>Hendrycks, D., &amp; Gimpel, K. (2016). <a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener noreferrer">Gaussian Error Linear Units (GELUs)</a>. <em>arXiv:1606.08415</em>.</li>
+  <li>Krizhevsky, A. (2009). <a href="https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf" target="_blank" rel="noopener noreferrer">Learning Multiple Layers of Features from Tiny Images (CIFAR-10)</a>. <em>Technical Report, University of Toronto</em>.</li>
+  <li>Nguyen, T. (2023). <a href="https://tintn.github.io/Implementing-Vision-Transformer-from-Scratch/" target="_blank" rel="noopener noreferrer">Implementing Vision Transformer (ViT) from Scratch</a>. <em>Technical Blog</em>.</li>
+</ol>
