@@ -1,49 +1,49 @@
-# Web chạy thế nào?
+# How the Website Works
 
-Mình viết bài Projects trong `src/`. Lệnh `npm run build` tạo các trang Projects và cập nhật Knowledge Graph. Khi mở web, trình duyệt tải HTML, CSS và JavaScript đã có sẵn. [Mã build](../scripts/build.mjs) · [Trang chủ](../index.html)
+Project articles are written as Markdown files in `src/`. Running `npm run build` generates the Projects pages and updates the Knowledge Graph data. When a visitor opens the site, the browser loads static HTML, CSS, and JavaScript files directly. [Build script](../scripts/build.mjs) · [Home page](../index.html)
 
 ```mermaid
 flowchart TD
-    Source["src/ · bài Markdown, mẫu HTML và dữ liệu đồ thị"]
+    Source["src/ · Markdown articles, HTML templates, and graph data"]
     Build["scripts/build.mjs"]
-    Generated["projects.html, knowledge_graph.html<br/>Bài chi tiết trong blog/<br/>assets/js/knowledge-graph-data.js"]
-    Manual["index.html, blogs.html, achievements.html, travel.html<br/>Bài viết tay trong blog/"]
-    Assets["assets/ · CSS, JavaScript, ảnh và PDF"]
+    Generated["projects.html, knowledge_graph.html<br/>Generated project pages in blog/<br/>assets/js/knowledge-graph-data.js"]
+    Manual["index.html, blogs.html, achievements.html, travel.html<br/>Handwritten posts in blog/"]
+    Assets["assets/ · CSS, JavaScript, images, and PDF"]
     Pages["GitHub Pages"]
-    Browser["Trình duyệt"]
+    Browser["Browser"]
 
-    Source -->|đọc nội dung khi build| Build
-    Build -->|tạo trang và dữ liệu đồ thị| Generated
-    Generated -->|đưa lên GitHub Pages| Pages
-    Manual -->|đưa lên cùng repo| Pages
-    Assets -->|đưa lên cùng repo| Pages
-    Pages -->|trả các tệp tĩnh| Browser
+    Source -->|reads source files during build| Build
+    Build -->|generates pages and graph data| Generated
+    Generated -->|deployed to GitHub Pages| Pages
+    Manual -->|deployed in the same repo| Pages
+    Assets -->|deployed in the same repo| Pages
+    Pages -->|serves static files| Browser
 ```
 
-Travel tải nền bản đồ từ OpenFreeMap. Bài Project dùng MathJax để hiện công thức. Cấu hình nhánh xuất bản hiện tại trên GitHub Pages chưa được kiểm tra. [Mã bản đồ](../assets/js/travel-map.js#L48-L55) · [Layout bài Project](../src/project-layout.html#L9-L20)
+The Travel page loads map tiles from OpenFreeMap, and project pages use MathJax to render equations. [Map script](../assets/js/travel-map.js#L48-L56) · [Project page layout](../src/project-layout.html#L9-L20)
 
-## Ví dụ — làm sáng nút Attention
+## Example — Highlighting the Attention Node
 
-Mở **Knowledge Graph**, bấm Tab đến **Attention**. Nút này và ba đường nối đến Neural Networks, Self-Attention và Vision Transformer sáng lên. Khi rời nút, đồ thị trở về bình thường.
+Open **Knowledge Graph** and press `Tab` to focus **Attention**. That node and its three edges connecting to **Neural Networks**, **Self-Attention**, and **Vision Transformer** are highlighted, while unrelated nodes dim. Moving focus away resets the graph.
 
 ```mermaid
 flowchart TD
-    Page["knowledge_graph.html"] -->|nạp dữ liệu| Data["assets/js/knowledge-graph-data.js"]
-    Page -->|nạp mã tương tác| Graph["assets/js/knowledge-graph.js"]
-    Data -->|cung cấp nút và cạnh| Graph
-    Key["Bấm Tab đến Attention"] -->|gọi highlight| Graph
-    Graph -->|đổi class trên nút và cạnh| Style["assets/css/style.css · đổi màu và độ mờ"]
+    Page["knowledge_graph.html"] -->|loads data| Data["assets/js/knowledge-graph-data.js"]
+    Page -->|loads interaction script| Graph["assets/js/knowledge-graph.js"]
+    Data -->|provides nodes and edges| Graph
+    Key["Focus Attention with Tab"] -->|calls highlight| Graph
+    Graph -->|toggles CSS classes on nodes and edges| Style["assets/css/style.css · updates colors and opacity"]
 ```
 
-Muốn sửa nút hoặc cạnh thì mở [dữ liệu gốc](../src/knowledge-graph.json). Muốn sửa cách làm sáng thì mở [hàm highlight](../assets/js/knowledge-graph.js#L297-L324) hoặc [CSS của đồ thị](../assets/css/style.css#L942-L995).
+To edit nodes or links, update the [graph source data](../src/knowledge-graph.json). To change highlight behavior or appearance, edit the [`highlight` function](../assets/js/knowledge-graph.js#L306-L325) or the [graph styles](../assets/css/style.css#L1175-L1241).
 
-## Ý tưởng để sau — gom dữ liệu Travel
+## Future Idea — Unifying Travel Data
 
-Hiện danh sách chuyến đi nằm ở [travel.html](../travel.html#L28-L58) và tọa độ bản đồ nằm ở [travel-map.js](../assets/js/travel-map.js#L69-L116). Có thể gom chúng vào một tệp để lần sau chỉ sửa một chỗ.
+Currently, the trip list lives in [travel.html](../travel.html#L28-L58) and the map coordinates live in [travel-map.js](../assets/js/travel-map.js#L69-L116). They can be consolidated into a single source file later so trips only need to be updated in one place.
 
 ```mermaid
 flowchart LR
-    Trips["src/travel.json · đề xuất"] -->|build danh mục| List["travel.html"]
-    Trips -->|build dữ liệu bản đồ| Data["assets/js/travel-data.js · đề xuất"]
-    Data -->|đọc điểm dừng và tuyến đi| Map["assets/js/travel-map.js"]
+    Trips["src/travel.json · proposed"] -->|builds list| List["travel.html"]
+    Trips -->|builds map data| Data["assets/js/travel-data.js · proposed"]
+    Data -->|reads stops and routes| Map["assets/js/travel-map.js"]
 ```
