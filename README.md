@@ -13,10 +13,10 @@ My personal website brings together my AI projects, technical writing, achieveme
 - **Travel** shows the places I've visited and the routes from Ho Chi Minh City.
 - **Knowledge Graph** maps the connections between projects and the topics they cover.
 
-## Ghi chú sửa web
+## Documentation
 
-- [Web chạy thế nào?](docs/architecture.md)
-- [Muốn sửa web thì mở tệp nào?](docs/file-organization.md)
+- [How the website works](docs/architecture.md)
+- [File organization and editing guide](docs/file-organization.md)
 
 ## Projects preview
 

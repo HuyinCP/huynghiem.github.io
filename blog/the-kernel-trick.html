@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I write about the kernel trick and show an informal derivation when applied to a regularized least squares example.">
+  <title>The Kernel Trick · Huy</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: {
+        fontCache: "global"
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../blogs.html" aria-current="page">Technical Blog</a>
+    <a href="../achievements.html">Achievements</a>
+    <a href="../travel.html">Travel</a>
+    <a href="../knowledge_graph.html">Knowledge Graph</a>
+  </nav>
+
+  <main class="wrap" id="main-content">
+    <article class="article">
+      <p class="article-back"><a href="../blogs.html">Technical Blog</a></p>
+
+      <header class="article-header">
+        <p class="graph-eyebrow">Technical Blog</p>
+        <h1>The Kernel Trick</h1>
+        <p class="article-lead">I write about the kernel trick and show an informal derivation when applied to a regularized least squares example</p>
+      </header>
+
+      <p>In this post, I will demonstrate an intuitive derivation of the kernelized form of L2-regularized least squares as an illustration of how the kernel trick can be useful.</p>
+
+      <p>Let’s begin by solving the basic L2-regularized least squares problem.</p>
+
+      <h2>Solving the L2-regularized Least Squares Problem</h2>
+
+      <p>The regularized least squares problem is:</p>
+
+      <div class="equation-block">
+        \[\operatorname*{Min}_{w \mathrel{\epsilon} R_M} \frac{1}{2N}[\|\Phi w - y\|^2 + \lambda\|w\|^2]\]
+      </div>
+
+      <p><strong>Recall that $\Phi_{ij} = \phi_j(x_i)$, whereby our design matrix $\Phi$ has dimensions $N \times M$ (this is an important detail).</strong></p>
+
+      <p>This is also known as ridge regression.</p>
+
+      <p>Now, to derive the solution to the ridge regression empirical risk minimization:</p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        J(\hat{w}) &= (y - \Phi\hat{w})(y - \Phi\hat{w}) + \lambda\hat{w}^T\hat{w} \\
+        &= y^T y - 2y^T\Phi\hat{w} + \hat{w}^T\Phi^T\Phi\hat{w} + \lambda\hat{w}^T\hat{w} \\
+        \frac{dJ(\hat{w})}{d\hat{w}} &= -2y^T\Phi + 2\Phi\Phi\hat{w} + 2\lambda\hat{w} \\
+        &= 0 \\
+        \Phi^T\Phi\hat{w} + \lambda\hat{w} &= \Phi^T y \\
+        (\Phi^T\Phi + \lambda I_m)\hat{w} &= \Phi^T y
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="equation-block">
+        \[\boxed{\hat{w} = (\Phi^T\Phi + \lambda I_m)^{-1}\Phi^T y}\]
+      </div>
+
+      <p>Note that in the above solution for $\hat{w}$, the dataset $(x_i, y_i)_{i=N}$ is “memorized” by $\hat{w}$ and is not needed for new predictions.</p>
+
+      <p>Next, let’s see how rewriting the regularized least squares solution can produce a fascinatingly different result.</p>
+
+      <h2>Reframing the regularized least squares solution</h2>
+
+      <p>We will begin with the claim that:</p>
+
+      <div class="equation-block">
+        \[\hat{w} = (\Phi^T\Phi + \lambda I_m)^{-1}\Phi^T y = \bbox[border: 1px solid orange, 5px]{\Phi^T(\Phi\Phi^T + \lambda I_N)^{-1}y}\]
+      </div>
+
+      <p>And here is the (informal?) proof:</p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        (\Phi^T\Phi + \lambda I_m)\overbrace{\Phi^T(\Phi\Phi^T + \lambda I_N)^{-1}y}^{\color{orange}{\circledast}} &= (\Phi^T\Phi\Phi^T + \lambda\Phi^T)(\Phi\Phi^T + \lambda I_N)^{-1}y \\
+        &= \Phi^T(\Phi\Phi^T + \lambda I_N)(\Phi\Phi^T + \lambda I_N)^{-1}y \\
+        &= \Phi^T y \\[10pt]
+        \text{So, } \overbrace{\Phi^T(\Phi\Phi^T + \lambda I_N)^{-1}y}^{\color{orange}{\circledast}} &= (\Phi^T\Phi + \lambda I_m)^{-1}\Phi y
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        \text{Finally, } \hat{f}(x) &= \hat{w}^T\phi(x) \\
+        &= \phi(x)^T\hat{w} \\
+        &= \phi(x)^T\Phi^T(\Phi\Phi^T + \lambda I_N)^{-1}y \\
+        &= \sum_{i=1}^{N} \alpha_i \phi(x)^T \phi(x_i) \\[14pt]
+        \text{Whereby } \alpha &= (\Phi\Phi^T + \lambda I_N)^{-1}y \\
+        &= (\underbrace{G}_{\text{Gram Matrix}} + \lambda I_N)^{-1}y \\[14pt]
+        \text{And } G_{ij} &= \phi(x_i)^T\phi(x_j)
+        \end{aligned}
+        \]
+      </div>
+
+      <p>Let’s now summarize our findings for the reframed ridge regression solution:</p>
+
+      <div class="equation-block">
+        \[\bbox[border: 1px solid orange, 8px]{\hat{f}(x) = \sum_{i=1}^{N} \alpha_i \phi(x_i)^T \phi(x)} \;,\; \text{where } \alpha = (G + \lambda I_N)^{-1}y\]
+      </div>
+
+      <p>We can make two key observations:</p>
+
+      <ol>
+        <li>The input data $\{x_i\}$ participates in predictions</li>
+        <li>For each new prediction, we have $O(N)$ operations</li>
+      </ol>
+
+      <p>Now, to see how this reframing is useful, let’s make some comparisons with the original ridge regression solution.</p>
+
+      <h2>Comparing two formulations of the solution</h2>
+
+      <div class="equation-block">
+        \[
+        \begin{array}{c:c}
+        \text{Original Solution} & \text{Reformulated Solution} \\[14pt]
+        \displaystyle \hat{f}(x) = \sum_{j=0}^{M-1} \hat{w}_j^T \phi_j(x) & \displaystyle \hat{f}(x) = \sum_{i=1}^{N} \alpha_i \phi(x_i)^T \phi(x) \\[24pt]
+        \text{Where } \hat{w} = (\underbrace{\Phi^T\Phi}_{\text{M}\times\text{M}} + \lambda I_m)^{-1}\Phi^T y \quad & \quad \text{Where } \alpha = (G + \lambda I_N)^{-1}y \;,\; G = \underbrace{\phi(x_i)^T\phi(x_j)}_{\text{N}\times\text{N}}
+        \end{array}
+        \]
+      </div>
+
+      <p>These two formulations are the exact same function, but we can make the following key comparisons:</p>
+
+      <ol>
+        <li>The original solution has $O(M)$ operations, while the reformulated solution only has $O(N)$ operations. There are quite some cases where M » N for the N×M design matrix $\Phi$. Thus, the N×N gram matrix $\Phi\Phi^T$ is much more computationally feasible.</li>
+        <li>Most importantly, the reformulated solution only depends on feature maps $\{\phi_j\}$ through dot product $\phi(x)^T\phi(x')$</li>
+      </ol>
+
+      <p>Next, let’s see how we can generalize this solution to kernel form</p>
+
+      <h2>Generalizing to Kernel Form</h2>
+
+      <div class="equation-block">
+        \[
+        \begin{gathered}
+        \text{So, we have our reformulated solution:} \\
+        \hat{f}(x) = \sum_{i=1}^{N} \alpha_i \phi(x_i)^T \phi(x) \\
+        \Downarrow \\
+        \text{Notice we have a similarity measure in the form of } \phi(x)^T\phi(x') \text{ ,} \\
+        \text{which involves computing the product of the two feature mappings} \\
+        \Downarrow \\
+        \text{What if we forget about the feature map } \phi \\
+        \text{and define a kernel } K(x, x') = \phi(x)^T\phi(x') \\
+        \Downarrow \\
+        \text{Such that} \\[6pt]
+        \bbox[border: 1px solid orange, 8px]{\hat{f}(x) = \sum_{i=1}^{N} \alpha_i K(x_i, x)}\,, \\[14pt]
+        \bbox[border: 1px solid orange, 6px]{\alpha = (G + \lambda I_N)^{-1}y,\, G_{ij} = K(x_i, x_j)}
+        \end{gathered}
+        \]
+      </div>
+
+      <p>Why is this useful? Given $K(x, x') = \phi(x)^T\phi(x')$, $K(x, x')$ computes the same value as $\phi(x)^T\phi(x')$, but does so without explicitly computing $\phi(x)$. In other words, the kernel encapsulates all the information about the feature space $\phi$ and inner product in it. We don’t need to explicitly map $x$ and $x'$ to the feature space via computing $\phi(x)$, then compute the inner product, because $K(x, x')$ provides the result directly in terms of $x$ and $x'$ in the input space.</p>
+
+      <p>This might seem suspiciously convenient. Why are we able to swap $\phi(x)^T\phi(x')$ for $K(x, x')$? Well, <u>Mercer’s Theorem</u> states that if $K$ is a Symmetric Positive Definite kernel, there will exist a feature space $H$ and feature map $\phi$ such that $K(x, x') = \phi(x)^T\phi(x')$.</p>
+
+      <p>In other words, any kernel function that satisfies Mercer’s Theorem implicitly corresponds to a valid feature map $\phi(x)$.</p>
+
+      <p>In a sense, this is the core idea of the Kernel Trick.</p>
+
+      <h2>Constructing a Kernel</h2>
+
+      <p>There are a few ways to construct a kernel.</p>
+
+      <p>Firstly, you could construct a valid kernel by defining your basis function (feature mapping) explicitly, and then finding your kernel.</p>
+
+      <p>Next, you could directly define a kernel function as long as it is known to be valid. Some examples of SPD kernels include:</p>
+
+      <div class="equation-block">
+        \[
+        \begin{gathered}
+        \text{Linear Kernel: } k(x, x') = x^T x' \text{ or } k(x, x') = 1 + x^T x' \\[14pt]
+        \text{Polynomial Kernel: } k(x, x') = (1 + x^T x')^m \,,\; m \mathrel{\epsilon} Z_+ \\[14pt]
+        \text{Gaussian (RBF) Kernel: } k(x, x') = \exp\!\left(\frac{-\|x - x'\|^2}{2s^2}\right) \,,\; s > 0
+        \end{gathered}
+        \]
+      </div>
+
+      <p>Finally, you could also construct kernels from simpler kernels, by using them as building blocks. For example:</p>
+
+      <div class="equation-block">
+        \[
+        \begin{aligned}
+        k(\mathbf{x}, \mathbf{x}') &= c k_1(\mathbf{x}, \mathbf{x}') \\
+        k(\mathbf{x}, \mathbf{x}') &= f(\mathbf{x}) k_1(\mathbf{x}, \mathbf{x}') f(\mathbf{x}') \\
+        k(\mathbf{x}, \mathbf{x}') &= q(k_1(\mathbf{x}, \mathbf{x}')) \\
+        k(\mathbf{x}, \mathbf{x}') &= \exp(k_1(\mathbf{x}, \mathbf{x}')) \\
+        k(\mathbf{x}, \mathbf{x}') &= k_1(\mathbf{x}, \mathbf{x}') + k_2(\mathbf{x}, \mathbf{x}') \\
+        k(\mathbf{x}, \mathbf{x}') &= k_1(\mathbf{x}, \mathbf{x}') k_2(\mathbf{x}, \mathbf{x}') \\
+        k(\mathbf{x}, \mathbf{x}') &= k_3(\boldsymbol{\phi}(\mathbf{x}), \boldsymbol{\phi}(\mathbf{x}')) \\
+        k(\mathbf{x}, \mathbf{x}') &= \mathbf{x}^\top \mathbf{A} \mathbf{x}' \\
+        k(\mathbf{x}, \mathbf{x}') &= k_a(\mathbf{x}_a, \mathbf{x}'_a) + k_b(\mathbf{x}_b, \mathbf{x}'_b) \\
+        k(\mathbf{x}, \mathbf{x}') &= k_a(\mathbf{x}_a, \mathbf{x}'_a) k_b(\mathbf{x}_b, \mathbf{x}'_b)
+        \end{aligned}
+        \]
+      </div>
+    </article>
+  </main>
+</body>
+</html>
